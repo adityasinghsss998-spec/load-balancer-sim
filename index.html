@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>System Load Balancer</h1>
+    <div id="status">Ready</div>
+    <button onclick="send()">Send Request</button>
+    
+    <div class="grid">
+        <div id="s1" class="box">Server 1<br><span>0</span></div>
+        <div id="s2" class="box">Server 2<br><span>0</span></div>
+        <div id="s3" class="box">Server 3<br><span>0</span></div>
+    </div>
+
+    <script>
+        async function send() {
+            const st = document.getElementById('status');
+            st.innerText = "Routing...";
+            
+            const r = await fetch('http://localhost:3000/route');
+            const d = await r.json();
+            
+            st.innerText = "Request handled by: " + d.server;
+            
+            const b = document.getElementById(d.id);
+            const s = b.querySelector('span');
+            s.innerText = parseInt(s.innerText) + 1;
+            
+            b.classList.add('active');
+            setTimeout(() => b.classList.remove('active'), 500);
+        }
+    </script>
+</body>
+</html>
